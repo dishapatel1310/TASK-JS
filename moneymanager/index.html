@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Money Manager</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Money Manager</h2>
+
+  <input type="text" id="desc" placeholder="Description">
+  <input type="number" id="amount" placeholder="Amount (+ income, - expense)">
+
+  <button onclick="addTransaction()">Add Transaction</button>
+
+  <div class="balance" id="balance">Balance: ₹0</div>
+
+  <div class="list" id="list"></div>
+</div>
+
+
+<script src="./script.js"></script>
+</body>
+</html>

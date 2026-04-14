@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Quiz</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .quiz-box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 400px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    h2 {
+      margin-bottom: 15px;
+    }
+    .option {
+      display: block;
+      margin: 8px 0;
+      padding: 8px;
+      background: #eee;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .option:hover {
+      background: #ddd;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      background: #007bff;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+<div class="quiz-box">
+  <h2 id="question">Question</h2>
+  <div id="options"></div>
+  <button onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+  const quiz = [
+    {
+      question: "What is typeof null?",
+      options: ["null", "object", "undefined", "number"],
+      answer: "object"
+    },
+    {
+      question: "Which keyword declares a constant?",
+      options: ["var", "let", "const", "static"],
+      answer: "const"
+    },
+    {
+      question: "What is 2 + '2'?",
+      options: ["4", "22", "NaN", "Error"],
+      answer: "22"
+    },
+    {
+      question: "Which method converts JSON to object?",
+      options: ["JSON.stringify()", "JSON.parse()", "JSON.convert()", "JSON.toObject()"],
+      answer: "JSON.parse()"
+    },
+    {
+      question: "Which loop runs at least once?",
+      options: ["for", "while", "do...while", "foreach"],
+      answer: "do...while"
+    }
+  ];
+
+  let index = 0;
+  let score = 0;
+
+  function loadQuestion() {
+    const q = quiz[index];
+    document.getElementById("question").innerText = q.question;
+
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    q.options.forEach(option => {
+      const btn = document.createElement("div");
+      btn.innerText = option;
+      btn.classList.add("option");
+
+      btn.onclick = () => {
+        if (option === q.answer) {
+          score++;
+        }
+        index++;
+        loadNext();
+      };
+
+      optionsDiv.appendChild(btn);
+    });
+  }
+
+  function loadNext() {
+    if (index < quiz.length) {
+      loadQuestion();
+    } else {
+      document.querySelector(".quiz-box").innerHTML =
+        "<h2>Your Score: " + score + "/" + quiz.length + "</h2>";
+    }
+  }
+
+  function nextQuestion() {
+    index++;
+    loadNext();
+  }
+
+  loadQuestion();
+</script>
+
+</body>
+</html>
