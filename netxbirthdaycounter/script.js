@@ -1,27 +1,49 @@
+const birthdayInput = document.getElementById("birthday");
+const daysEl = document.getElementById("days");
+const hoursEl = document.getElementById("hours");
+const minutesEl = document.getElementById("minutes");
+const secondsEl = document.getElementById("seconds");
+const message = document.getElementById("message");
 
-  function calculate() {
-    const input = document.getElementById('birthday').value;
-    const result = document.getElementById('result');
+let targetDate;
 
-    if (!input) {
-      result.innerText = 'Please select your birthday!';
-      return;
-    }
+birthdayInput.addEventListener("change", () => {
+  targetDate = new Date(birthdayInput.value);
+});
 
-    const today = new Date();
-    const birthDate = new Date(input);
+function updateCountdown() {
+  if (!targetDate) return;
 
-    let nextBirthday = new Date(today.getFullYear(), birthDate.getMonth(), birthDate.getDate());
+  const now = new Date();
 
-    if (nextBirthday < today) {
-      nextBirthday.setFullYear(today.getFullYear() + 1);
-    }
+  // Set next birthday (this year or next year)
+  let nextBirthday = new Date(
+    now.getFullYear(),
+    targetDate.getMonth(),
+    targetDate.getDate()
+  );
 
-    const diff = nextBirthday - today;
-
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((diff / (1000 * 60)) % 60);
-
-    result.innerText = `🎉 ${days} days, ${hours} hrs, ${minutes} min left!`;
+  if (now > nextBirthday) {
+    nextBirthday.setFullYear(now.getFullYear() + 1);
   }
+
+  const diff = nextBirthday - now;
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / 1000 / 60) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+
+  daysEl.innerText = days;
+  hoursEl.innerText = hours;
+  minutesEl.innerText = minutes;
+  secondsEl.innerText = seconds;
+
+  if (days === 0 && hours === 0 && minutes === 0 && seconds === 0) {
+    message.innerText = "🎂 Happy Birthday! 🎉";
+  } else {
+    message.innerText = "";
+  }
+}
+
+setInterval(updateCountdown, 1000);
