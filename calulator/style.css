@@ -1,19 +1,22 @@
-
+/* 
     body {
       display: flex;
       justify-content: center;
       align-items: center;
       height: 100vh;
-      background: #f4f6f8;
+      background:white;
       font-family: Arial, sans-serif;
+     
     }
 
     .calculator {
-      background: #222;
+      background:rgb(217, 139, 217);
       padding: 20px;
       border-radius: 10px;
       width: 260px;
       box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+       border: solid 1px black;
+       scrollbar-shadow-color: black;
     }
 
     #display {
@@ -23,9 +26,9 @@
       font-size: 20px;
       text-align: right;
       /* padding: 10px; */
-      border: none;
-      border-radius: 5px;
-    }
+      /* border: none;
+      border-radius: 5px; */
+    /* }
 
     .buttons {
       display: grid;
@@ -39,28 +42,28 @@
       border: none;
       border-radius: 5px;
       cursor: pointer;
-      background:black;
-      color: white;
+      background:white;
+      color: black;
       transition: 0.2s;
     }
 
     button:hover {
-      background: grey;
+      background:plum;
     }
 
     .equal {
-      background: #28a745;
+      background: rgb(164, 2, 164);
     }
 
     .equal:hover {
-      background: #218838;
+      background: plum;
     }
 
     .clear {
-      background: red;
+      background:rgb(207, 203, 203);
     }
 
     .clear:hover {
-      background: darkred;
+      background: GREY;
     }
-  
+   */ 
